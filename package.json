@@ -1,0 +1,59 @@
+{
+  "name": "smarthub",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "concurrently --kill-others --names api,web \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "tsx watch --experimental-sqlite server/index.ts",
+    "dev:web": "vite",
+    "dev:readonly": "concurrently --kill-others --names api,web \"npm:dev:api:readonly\" \"npm:dev:web:readonly\"",
+    "dev:api:readonly": "tsx watch --experimental-sqlite server/readonly-index.ts",
+    "dev:web:readonly": "vite --config vite.readonly.config.ts",
+    "dev:sandbox": "concurrently --kill-others --names api,web \"npm:dev:api:sandbox\" \"npm:dev:web:sandbox\"",
+    "dev:api:sandbox": "cross-env SMARTHUB_AMAZON_ENV=sandbox SMARTHUB_AMAZON_SANDBOX_READS=false SMARTHUB_API_PORT=4312 tsx watch --experimental-sqlite server/index.ts",
+    "dev:web:sandbox": "vite --config vite.sandbox.config.ts",
+    "noon:test": "tsc -p tsconfig.server.json && node dist/server/server/noon/check-auth.js",
+    "noon:ksa:check": "tsc -p tsconfig.server.json && node --experimental-sqlite dist/server/server/noon/check-ksa.js",
+    "noon:ksa:catalogue": "tsc -p tsconfig.server.json && node --experimental-sqlite dist/server/server/noon/sync-catalog.js --ksa-live",
+    "noon:products:test": "tsc -p tsconfig.server.json && node --experimental-sqlite dist/server/server/noon/check-products.js",
+    "noon:image:test": "tsc -p tsconfig.server.json && node --experimental-sqlite dist/server/server/noon/check-image.js",
+    "noon:metadata:test": "tsc -p tsconfig.server.json && node --experimental-sqlite dist/server/server/noon/check-metadata.js",
+    "noon:metadata:sync": "tsc -p tsconfig.server.json && node --experimental-sqlite dist/server/server/noon/sync-metadata.js",
+    "noon:inventory:test": "tsc -p tsconfig.server.json && node --experimental-sqlite dist/server/server/noon/check-inventory.js",
+    "noon:inventory:diagnose": "tsc -p tsconfig.server.json && node --experimental-sqlite dist/server/server/noon/diagnose-inventory.js",
+    "noon:catalog:import": "tsc -p tsconfig.server.json && node --experimental-sqlite dist/server/server/noon/import-catalog.js",
+    "trendyol:uae:check": "node dist/server/server/trendyol/check-production.js",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.server.json --noEmit",
+    "test": "node --test tests/*.mjs",
+    "build": "npm run typecheck && vite build && tsc -p tsconfig.server.json",
+    "start": "node --experimental-sqlite dist/server/server/index.js --serve-client",
+    "start:sandbox": "cross-env SMARTHUB_AMAZON_ENV=sandbox SMARTHUB_AMAZON_SANDBOX_READS=false SMARTHUB_API_PORT=4312 node --experimental-sqlite dist/server/server/index.js --serve-client"
+  },
+  "dependencies": {
+    "csv-parse": "^7.0.3",
+    "express": "^5.3.0",
+    "lucide-react": "^1.78.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.20.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/supertest": "^7.2.1",
+    "@vitejs/plugin-react": "^5.2.0",
+    "concurrently": "^10.0.7",
+    "cross-env": "^7.0.3",
+    "supertest": "^7.3.2",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  }
+}
